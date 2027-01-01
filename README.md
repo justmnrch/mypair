@@ -8,7 +8,11 @@ Installs SideStore or LiveContainer + SideStore on an iPhone or iPad from the de
 - LocalDevVPN, connected
 
 ## Use
-Download `mypair` from Releases, put it in a folder mounted in Open Minis, then run (replace FOLDER):
+Download and run `mypair` directly in Open Minis:
+
+    curl -fsSL https://github.com/justmnrch/mypair/releases/download/latest/mypair
+
+Or download `mypair` from Releases, put it in a folder mounted in Open Minis, then run (replace FOLDER):
 
     cp /var/minis/mounts/FOLDER/mypair ~/ && chmod +x ~/mypair && cd ~ && ./mypair
 
