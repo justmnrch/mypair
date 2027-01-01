@@ -1,0 +1,27 @@
+name: build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Arrange files
+        run: |
+          if [ -f mypair-source.zip ]; then
+            unzip -o mypair-source.zip
+          else
+            mkdir -p src
+            for f in main.rs ui.rs install.rs page.html; do
+              if [ -f "$f" ]; then mv "$f" src/; fi
+            done
+          fi
+      - run: rustup update stable && rustup target add aarch64-unknown-linux-musl
+      - run: pip install ziglang && cargo install --locked cargo-zigbuild
+      - run: cargo zigbuild --release --target aarch64-unknown-linux-musl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mypair
+          path: target/aarch64-unknown-linux-musl/release/mypair
