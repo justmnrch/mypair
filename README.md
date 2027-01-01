@@ -10,7 +10,7 @@ Installs SideStore or LiveContainer + SideStore on an iPhone or iPad from the de
 ## Use
 Download and run `mypair` directly in Open Minis:
 
-    wget ‘https://github.com/justmnrch/mypair/releases/download/latest/mypair’
+    wget -O mypair https://github.com/justmnrch/mypair/releases/latest/download/mypair && chmod +x mypair && ./mypair
 
 Or download `mypair` from Releases, put it in a folder mounted in Open Minis, then run (replace FOLDER):
 
